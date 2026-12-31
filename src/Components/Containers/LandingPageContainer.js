@@ -56,7 +56,7 @@ const mapDispatchToProps = (dispatch) => ({
 		//console.log('posting null body to /profile');
 		//dispatch(postProfile({id:null}));
 		console.log('creating user');
-		dispatch(createUser(formData));
+		return dispatch(createUser(formData));
 	},
 	createCompany:(formData) => {
 		dispatch(createCompany(formData));

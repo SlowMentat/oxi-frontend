@@ -15,7 +15,7 @@ import {
 
 import { OxiAppConstants } from '../../Util/OxiAppConstants.js';
 import { denormalizeOutfit } from '../../Util/Schema.js';
-import VisibleFieldDropdownList from '../../Components/Containers/VisibleFieldDropdownList.js';
+import VisibleFieldDropdownList from '../../Components/Containers/VisibleFieldDropDownList.js';
 import { DropDownOption } from '../../Components/Presentations/FieldDropDownList.js';
 import FormLoginContainer from '../../Components/Containers/FormLoginContainer.js';
 import { LinearProgress } from '../../Components/Presentations/FitseeUI/Progress/Progress.js';
@@ -2894,7 +2894,10 @@ export class CreateAccountForm extends React.Component{
 
 		if(validEmailSyntax && (validPasswordLength && validPasswordLowercase && validPasswordNumber && validPasswordUppercase) && validUsername){
 			if(this.props.accountType === 'shopper'){
-				this.props.createUser(this.state.fieldValues);
+				this.props.createUser(this.state.fieldValues).then(
+					() => this.setState({submitMessage: 'Almost done! Use the link we emailed you to activate your account.'}),
+					() => this.setState({submitMessage: 'Could not create the account. The username or email may already be in use.'})
+				);
 			}
 			else if (this.props.accountType === 'retailer'){
 				this.props.createCompany(this.state.fieldValues);
@@ -3058,14 +3061,14 @@ export class CreateAccountForm extends React.Component{
 															style={{
 																'margin-top':'5px',
 															}}
-															href="https://www.oxisalechannel.com/legal/privacy-policy.html"
+															href="/legal/privacy-policy.html"
 															target="_blank"
 														>
 															Privacy Policy 
 														</a>
 														<a 
 															className={CreateAccountStyles.legalLink_a}
-															href="https://www.oxisalechannel.com/legal/terms-and-conditions.html"
+															href="/legal/terms-and-conditions.html"
 															target="_blank"
 														>
 															Terms and Conditions
@@ -3088,11 +3091,16 @@ export class CreateAccountForm extends React.Component{
 												raised
 												onClick={(e) => {
 													e.preventDefault();
-													logout();
+													logout(true);
 													this._handleOnSubmit();
 												}} 
 											/>
 										</div>
+										{
+											this.state.submitMessage ?
+												<p role="status" style={{'text-align':'center', 'font-size':'1.4rem', 'margin-top':'15px'}}>{this.state.submitMessage}</p> :
+												null
+										}
 										{/*<div className={CreateAccountStyles.submitBtnContainer1_div}>										
 											<div className={CreateAccountStyles.submitBtnContainer_div}>
 												<div

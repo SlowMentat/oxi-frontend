@@ -1,6 +1,7 @@
 const path = require('path');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const isDevelopment = true;//process.env.NODE_ENV === 'development';
+const mode = process.env.NODE_ENV === 'development' ? 'development' : 'production';
 //const productionConfig = merge([parts.generateSourceMaps({ type: "source-map" })]);
 
 var webpack = require('webpack');
@@ -8,9 +9,10 @@ var combineLoaders = require('webpack-combine-loaders');
 var HtmlWebpackPlugin = require('html-webpack-plugin');
 
 module.exports = {
+	mode,
 	//devtool: 'eval-source-map',
 	optimization:{
-		minimize: false,
+		minimize: mode === 'production',
 		chunkIds: 'named',
 		splitChunks: {
 			cacheGroups: {
@@ -32,6 +34,7 @@ module.exports = {
 		filename: "App.js",
 		chunkFilename: '[name].js',
 		path: path.resolve(__dirname, 'shop'),
+		publicPath: process.env.PUBLIC_PATH || '/',
 	},
 	externals: {
 	  lodash: {
@@ -47,7 +50,8 @@ module.exports = {
 	plugins: [
 		new webpack.DefinePlugin({ // <-- key to reducing React's size
 			'process.env': {
-				'NODE_ENV': JSON.stringify('development')
+				'NODE_ENV': JSON.stringify(mode),
+				'SITE_ORIGIN': JSON.stringify(process.env.SITE_ORIGIN || '')
 			}
 		}),
 		//new webpack.optimize.UglifyJsPlugin(), //minify everything
@@ -111,7 +115,7 @@ module.exports = {
 			    				//hashPrefix: 'I am the GOLden gOD!',
 			    			},
 			    			localsConvention: 'camelCase',//true
-	    					sourceMap: isDevelopment
+	    					sourceMap: mode === 'development'
 		    			}
 		    		}
 	    		]
@@ -128,13 +132,13 @@ module.exports = {
 			    				localIdentName: '[local]',
 	    					},
 			    			localsConvention: 'camelCase',
-	    					sourceMap: isDevelopment,
+	    					sourceMap: mode === 'development',
 	    				}
 	    			},
 	    			{
 	    				loader: 'sass-loader',
 	    				options:{
-	    					sourceMap: isDevelopment
+	    					sourceMap: mode === 'development'
 	    				}
 	    			}
 	    		]
@@ -152,13 +156,13 @@ module.exports = {
 			    				localIdentName: '[local]',
 	    					},
 			    			localsConvention: 'camelCase',
-	    					sourceMap: isDevelopment,
+	    					sourceMap: mode === 'development',
 	    				}
 	    			},
 	    			{
 	    				loader: 'sass-loader',
 	    				options: {
-	    					sourceMap: isDevelopment
+	    					sourceMap: mode === 'development'
 	    				}
 	    			}
 	    		]

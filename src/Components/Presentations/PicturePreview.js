@@ -108,7 +108,7 @@ class ShowContentView extends React.Component{
 		} = this.props;
 	
 		let contentView = null;		
-		const defaultSrc = `https://www.oxisalechannel.com/${OxiAppConstants.ContentDirectories.IMAGES}/no_image_optimized.svg`;
+		const defaultSrc = `${OxiAppConstants.webAppBaseURL}/${OxiAppConstants.ContentDirectories.IMAGES}/no_image_optimized.svg`;
 		const selectedContentId = contentState ? contentState.selected : undefined;
 	
 		//const {

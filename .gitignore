@@ -57,10 +57,11 @@ Thumbs.db
 .tern-project
 #index.template.ejs
 .babelrc-backup2
-package-lock.json
 sftp-config.json
 node_modules/**
 shop/**
 stories/**
 storybook-static/**
 
+
+!public/Graphics/*.svg

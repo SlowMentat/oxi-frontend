@@ -145,17 +145,17 @@ const SettingsList = (props) => {
 		>
 			<ListItem disabled={props.disabled}>
 				<Typography use={listItemTypography}>
-					<a href="https://www.oxisalechannel.com/legal/terms-and-conditions.html">Terms of Use</a>
+					<a href="/legal/terms-and-conditions.html">Terms of Use</a>
 				</Typography>
 			</ListItem>
 			<ListItem disabled={props.disabled}>
 				<Typography use={listItemTypography}>
-					<a href="https://www.oxisalechannel.com/legal/privacy-policy.html">Privacy Policy</a>
+					<a href="/legal/privacy-policy.html">Privacy Policy</a>
 				</Typography>
 			</ListItem>
 			<ListItem disabled={props.disabled}>
 				<Typography use={listItemTypography}>
-					<a href="https://www.oxisalechannel.com/legal/terms-and-conditions.html">Info</a>
+					<a href="/legal/terms-and-conditions.html">Info</a>
 				</Typography>
 			</ListItem>
 		</List>

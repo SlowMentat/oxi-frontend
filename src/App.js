@@ -100,12 +100,13 @@ Object.defineProperty(window, 'history', {
 	writable:true 
 });
 
+const isProduction = process.env.NODE_ENV === 'production';
 const loggerMiddleware = createLogger();
 
 const middleware = [
 	routerMiddleware(history), //for dispatching history actions
 	thunkMiddleware, 
-	loggerMiddleware,
+	...(isProduction ? [] : [loggerMiddleware]),
 ];
 
 const composeEnhancers = composeWithDevTools({
@@ -132,9 +133,11 @@ const store = createStore(
 	//devToolsEnhancer(/*Specify name here, actionsBlacklist, actionsCreators and other options if needed*/)
 );
 
-console.log("Initialized Store")
-console.log(store.getState());
-const unsubscribeStore = store.subscribe(() => console.log(store.getState()));
+if(!isProduction){
+	console.log("Initialized Store")
+	console.log(store.getState());
+	store.subscribe(() => console.log(store.getState()));
+}
 
 //set axios defult headers
 axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';

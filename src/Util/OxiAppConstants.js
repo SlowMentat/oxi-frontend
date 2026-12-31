@@ -1,5 +1,8 @@
 
 //Constant global variables
+//Origin serving the web app, API and images. Set SITE_ORIGIN at build time when that is not the page's own origin (e.g. Cordova builds).
+const siteOrigin = process.env.SITE_ORIGIN || window.location.origin;
+
 export const OxiAppConstants = Object.freeze({	
 	debug : false,
 	maxContentCount:6,
@@ -106,9 +109,9 @@ export const OxiAppConstants = Object.freeze({
 
 	outfitFormRoot : document.getElementById('outfitForm'),
 	modalRoot : document.getElementById('modalRoot'),
-	serviceURL : 'https://www.oxisalechannel.com/gs-convert-jar-to-war-0.1.0/consumer',
-	apiBaseURL : 'https://www.oxisalechannel.com/gs-convert-jar-to-war-0.1.0',
-	webAppBaseURL : 'https://www.oxisalechannel.com',	
+	serviceURL : `${siteOrigin}/spring-boot-application/consumer`,
+	apiBaseURL : `${siteOrigin}/spring-boot-application`,
+	webAppBaseURL : siteOrigin,	
 	//getImageURL: (filename, size) => {
 	//	let url = 'https://www.oxisalechannel.com/images';
 //
@@ -143,7 +146,7 @@ export const OxiAppConstants = Object.freeze({
 	//	}
 	//},
 	prefixes: {
-		thumbnail: 'tbl',
+		thumbnail: 'tnl',
 		small: 'sml',
 		medium: 'med',
 		large: 'lrg',

@@ -1425,13 +1425,13 @@ export default class webAppView extends React.Component {
 			<React.Fragment>
 				<div className={Styles.footerInfo_div}>
 					<div>
-						<a href="https://www.oxisalechannel.com/legal/privacy-policy.html">Privacy</a><span className={Styles.spacer}>·</span>
+						<a href="/legal/privacy-policy.html">Privacy</a><span className={Styles.spacer}>·</span>
 					</div>
 					<div>
-						<a href="https://www.oxisalechannel.com/legal/terms-and-conditions.html">Terms</a><span className={Styles.spacer}>·</span>
+						<a href="/legal/terms-and-conditions.html">Terms</a><span className={Styles.spacer}>·</span>
 					</div>
 					<div>
-						<a href="https://www.oxisalechannel.com/legal/terms-and-conditions.html">Info</a>
+						<a href="/legal/terms-and-conditions.html">Info</a>
 					</div>
 					<div style={{display:'block'}}>
 						Fitscene © 2021 - All Rights Reserved

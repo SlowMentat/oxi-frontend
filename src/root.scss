@@ -11,7 +11,7 @@ $loaderContainerWidth: 100px;
 
 @mixin desktop_rules{
 	/*web*/
-	@media screen and (min-aspect-ratio: 13/9){
+	@media screen and (min-aspect-ratio: 13/9), screen and (hover: hover){
 		@content;
 	}
 	/*@media screen and (max-aspect-ratio: ) {
@@ -21,7 +21,7 @@ $loaderContainerWidth: 100px;
 
 @mixin mobile_rules{
 	/*mobile*/
-	@media screen and (max-aspect-ratio: 13/9){
+	@media screen and (max-aspect-ratio: 13/9) and (hover: none){
 		@content;
 	}
 }

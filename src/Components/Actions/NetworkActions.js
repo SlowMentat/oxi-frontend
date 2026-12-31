@@ -52,7 +52,7 @@ axios.onUploadProgress = function(progressEvent){
 
 //axios.defaults.headers.common['authorization'] = cookies.get('authorization'); 
 export const defaultCookieOptions = !isDevice  ? {
-	secure: true,
+	secure: window.location.protocol === 'https:',
 	sameSite: 'lax',
 	//httpOnly: true,
 	path:'/',
@@ -120,14 +120,14 @@ export function handleUnauthorizedRequest(response){
 	}	
 };
 
-export function logout(){
+export function logout(stayOnPage=false){
 	// Clear authorization token
 	cookies.remove('authorization', defaultCookieOptions);
 	cookies.remove('csrf_token', defaultCookieOptions);
 	axios.defaults.headers.common['authorization'] = null;
 	
 	// Route to splash page.
-	history.push('/'); 
+	stayOnPage === true ? null : history.push('/'); 
 }
 
 //Thunks dispatched by anonymous callback functions passed to Axios response interceptor
@@ -584,14 +584,14 @@ export async function uploadImages(imageFiles={}, generateOnSuccessHandler, crop
 		var batchRequest = [];
 		var ind = 0;
 
-		for(var contentId of Object.keys(imageFiles)){
+		for(let key of Object.keys(imageFiles)){
 			let crop = JSON.stringify(crops[ind]);
 			ind++;
 
 			let {
 				contentId,
 				fileData,	// fileData can either be base64 data url string, or a resource url
-			} = imageFiles[contentId];
+			} = imageFiles[key];
 
 			// New image has been added
 			//if(isDataUrl(imageFiles[filename].fileData)){
@@ -600,7 +600,7 @@ export async function uploadImages(imageFiles={}, generateOnSuccessHandler, crop
 			}
 			// Crop of exisitng image has changed. 
 			else{
-				let filename = imageFiles[contentId].fileData.match(/\/(ogl[a-zA-Z0-9]+).[a-z]+$/)[1];
+				let filename = fileData.match(/\/(ogl[a-zA-Z0-9]+).[a-z]+$/)[1];
 				batchRequest = [...batchRequest, putCrop(imageFiles, contentId, crop, filename)];
 			}
 

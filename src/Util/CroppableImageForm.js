@@ -1249,7 +1249,7 @@ class CroppableImageForm extends React.Component{
 	getImageSrc(){
 		let imageSource = 
 			(this.props.images[this.selectedContentId].src || this.props.src) || 
-			("https://www.oxisalechannel.com/" + OxiAppConstants.ContentDirectories.IMAGES + "/no_image_optimized.svg");
+			(OxiAppConstants.webAppBaseURL + "/" + OxiAppConstants.ContentDirectories.IMAGES + "/no_image_optimized.svg");
 
 		return imageSource;
 	}

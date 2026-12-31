@@ -16,7 +16,7 @@ import * as genericActions from './GenericActions.js';
 import * as types from './Types.js';
 import * as networkActions from './NetworkActions.js';
 import * as entityActions from './EntityActions/Index.js';
-import { defaultCookieOptions } from './NetworkActions.js';
+import { cookies, defaultCookieOptions } from './NetworkActions.js';
 //export * from './AppActions.js';
 //const FormData = require('form-data');
 
